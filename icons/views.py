@@ -1,4 +1,10 @@
 from django.shortcuts import render
 
-def font_lab(request):
-    return render(request, 'icons/index.html')
+from .models import IconPack, Style
+
+def display_font(request):
+    iconpacks = IconPack.objects.all()
+    styles = Style.objects.all()
+    context = {'iconpacks': iconpacks,
+               'styles': styles}
+    return render(request, 'icons/index.html', context)

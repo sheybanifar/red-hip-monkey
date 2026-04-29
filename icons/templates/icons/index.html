@@ -61,9 +61,32 @@
 		</ul>
 	</div>
 	</nav>
-	<div class="container-fluid border border-secondary p-1">
+	<div class="container-fluid border border-secondary">
 		<div class="row column-gap-3">
-			<aside class="col-2 ms-4 border border-success">aside</aside>
+			<aside class="col-2 ms-4 border border-success">
+				{% for pack in iconpacks %}
+				<div class="accordion" id="accordionPanelsStayOpenExample{{ forloop.counter }}">
+					<div class="accordion-item">
+					<h2 class="accordion-header">
+						<button class="accordion-button {% if forloop.first %}{% else %}collapsed{% endif %}" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapse{{ forloop.counter }}" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="panelsStayOpen-collapse{{ forloop.counter }}">
+						{{ pack }}
+						</button>
+					</h2>
+					<div id="panelsStayOpen-collapse{{ forloop.counter }}" class="accordion-collapse collapse {% if forloop.first %}show{% endif %}">
+						<div class="accordion-body p-0 m-0">
+							{% for style in pack.styles.all %}
+							<div class="list-group rounded-0">
+								<a href="#" class="list-group-item list-group-item-action {% if forloop.first %}active{% endif %}" aria-current="true">
+									{{ style }}
+								</a>
+							</div>
+							{% endfor %}
+						</div>
+					</div>
+					</div>
+				</div>
+				{% endfor %}
+			</aside>
 			<main class="col me-4 border border-success">
 				<div class="card" style="width: 100px;">
 					<img src="{% static 'icons/image/logo-monkey.png' %}" class="card-img-top" alt="icon image">
@@ -74,7 +97,6 @@
 			</main>
 		</div>
 	</div>
-	<script src="{% static 'icons/js/bootstrap.js' %}"></script>
 	<script src="{% static 'icons/js/bootstrap.bundle.js' %}"></script>
 </body>
 </html>
