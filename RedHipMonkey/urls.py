@@ -23,7 +23,8 @@ from icons import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', views.display_font, name='home')
+    path('<pack>/<style>/', views.display_font, name='home'),
+    path('', views.display_font, name='home-no-arg'),
 ]
 
 if settings.DEBUG:

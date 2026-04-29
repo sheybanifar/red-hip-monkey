@@ -44,7 +44,7 @@
 <body>
 	<nav class="navbar bg-body-secondary">
 	<div class="container-fluid">
-		<a class="navbar-brand" href="#">
+		<a class="navbar-brand" href="{% url 'home-no-arg' %}">
 			<img src="{% static 'icons/image/logo-monkey.png' %}" alt="Logo" class="d-inline-block align-text-center">
 			Red Hip Monkey
 		</a>
@@ -76,7 +76,7 @@
 						<div class="accordion-body p-0 m-0">
 							{% for style in pack.styles.all %}
 							<div class="list-group rounded-0">
-								<a href="#" class="list-group-item list-group-item-action {% if forloop.first %}active{% endif %}" aria-current="true">
+								<a href="{% url 'home' pack style %}" class="list-group-item list-group-item-action list-group-item-secondary">
 									{{ style }}
 								</a>
 							</div>
