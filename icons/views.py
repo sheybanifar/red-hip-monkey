@@ -1,4 +1,4 @@
 from django.shortcuts import render
 
-def test(request):
-    return render(request, 'test.html', context={'link': 'a.svg'})
+def font_lab(request):
+    return render(request, 'icons/index.html')
