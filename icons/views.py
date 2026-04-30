@@ -2,30 +2,21 @@ from django.shortcuts import render
 
 from .models import IconPack, Style
 
-def display_font(request, pack=None, style=None):
-    context = {}
-    if pack is None and style is None:
-        brands = set()
-        classic = set()
-        with open('brands.txt') as brand_file:
-            for brand in brand_file:
-                brands.add(brand)
-        with open('classic.txt') as classic_file:
-            for line in classic_file:
-                classic.add(line)
-        context.update({
-            'brand_icons': brands,
-            'all_icon': classic
-            })
-    else:
-        print(pack, style)
-        print(request.path)
+def home(request, pack=None, style=None):
+    brands = set()
+    classic = set()
+    with open('brands.txt') as brand_file:
+        for brand in brand_file:
+            brands.add(brand)
+    with open('classic.txt') as classic_file:
+        for line in classic_file:
+            classic.add(line)
 
-    iconpacks = IconPack.objects.all().order_by('pack_name')
-    styles = Style.objects.all()
-    context.update({
-        'iconpacks': iconpacks,
-        'styles': styles,
-    })
+    context = {
+        'brand_icons': brands,
+        'all_icon': classic,
+    }
+    return render(request, 'icons/all-icons.html', context)
 
-    return render(request, 'icons/index.html', context)
+def show_pack(request, pack, style):
+    return render(request, 'icons/show-pack.html')

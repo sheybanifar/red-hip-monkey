@@ -44,7 +44,7 @@
 <body>
 	<nav class="navbar bg-body-secondary">
 	<div class="container-fluid">
-		<a class="navbar-brand" href="{% url 'home-no-arg' %}">
+		<a class="navbar-brand" href="{% url 'homepage' %}">
 			<img src="{% static 'icons/image/logo-monkey.png' %}" alt="Logo" class="d-inline-block align-text-center">
 			Red Hip Monkey
 		</a>
@@ -77,7 +77,7 @@
 							{% for style in pack.styles.all %}
 							<div class="list-group rounded-0">
 								
-								<a href="{% url 'home' pack.get_absolute_url style.get_absolute_url %}" class="list-group-item list-group-item-action list-group-item-secondary">
+								<a href="{% url 'show-pack' pack.get_absolute_url style.get_absolute_url %}" class="list-group-item list-group-item-action list-group-item-secondary">
 									{{ style }}
 								</a>
 							</div>
