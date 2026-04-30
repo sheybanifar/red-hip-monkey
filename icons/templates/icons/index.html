@@ -90,22 +90,6 @@
 			</aside>
 			<main class="col d-flex justify-content-center flex-wrap gap-4 me-4 border border-success">
 				{% block main %}
-				{% for icon in all_icon %}
-				<div class="card" style="width: 100px;">
-					<img src="{{ MEDIA_URL }}svgs/classic-solid/{{ icon }}.svg" class="card-img-top" alt="icon image">
-					<div class="card-body">
-						<p class="card-text">fa-{{ icon }}</p>
-					</div>
-				</div>
-				{% endfor %}
-				{% for icon in brand_icons %}
-				<div class="card" style="width: 100px;">
-					<img src="{{ MEDIA_URL }}svgs/brands-classic/{{ icon }}.svg" class="card-img-top" alt="icon image">
-					<div class="card-body">
-						<p class="card-text">fa-{{ icon }}</p>
-					</div>
-				</div>
-				{% endfor %}
 				{% endblock %}
 			</main>
 		</div>
