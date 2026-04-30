@@ -87,13 +87,17 @@
 				</div>
 				{% endfor %}
 			</aside>
-			<main class="col me-4 border border-success">
-				<div class="card" style="width: 100px;">
-					<img src="{% static 'icons/image/logo-monkey.png' %}" class="card-img-top" alt="icon image">
-					<div class="card-body">
-						<p class="card-text">font name</p>
+			<main class="col d-flex justify-content-center flex-wrap gap-4 me-4 border border-success">
+				{% block main %}
+					{% for icon in all_icon %}
+					<div class="card" style="width: 100px;">
+						<img src="{% static 'icons/image/logo-monkey.png' %}" class="card-img-top" alt="icon image">
+						<div class="card-body">
+							<p class="card-text">fa-{{ icon }}</p>
+						</div>
 					</div>
-				</div>
+					{% endfor %}
+				{% endblock %}
 			</main>
 		</div>
 	</div>
