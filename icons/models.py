@@ -1,5 +1,4 @@
 from django.db import models
-from django.urls import reverse
 from django.template.defaultfilters import slugify
 
 class IconPack(models.Model):
@@ -11,7 +10,7 @@ class IconPack(models.Model):
     
     def get_absolute_url(self):
         slugified = slugify(self.pack_name)
-        return reverse('home', kwargs={'pack': slugified})
+        return slugified
     
 class Style(models.Model):
     name = models.CharField(max_length=30, unique=True)
@@ -21,4 +20,4 @@ class Style(models.Model):
     
     def get_absolute_url(self):
         slugified = slugify(self.name)
-        return reverse('home', kwargs={'style': slugified})
+        return slugified

@@ -77,7 +77,7 @@
 							{% for style in pack.styles.all %}
 							<div class="list-group rounded-0">
 								
-								<a href="{{ pack.get_absolute_url }}/{{ style.get_absolute_url }}" class="list-group-item list-group-item-action list-group-item-secondary">
+								<a href="{% url 'home' pack.get_absolute_url style.get_absolute_url %}" class="list-group-item list-group-item-action list-group-item-secondary">
 									{{ style }}
 								</a>
 							</div>
@@ -90,14 +90,22 @@
 			</aside>
 			<main class="col d-flex justify-content-center flex-wrap gap-4 me-4 border border-success">
 				{% block main %}
-					{% for icon in all_icon %}
-					<div class="card" style="width: 100px;">
-						<img src="{% static 'icons/image/logo-monkey.png' %}" class="card-img-top" alt="icon image">
-						<div class="card-body">
-							<p class="card-text">fa-{{ icon }}</p>
-						</div>
+				{% for icon in all_icon %}
+				<div class="card" style="width: 100px;">
+					<img src="{{ MEDIA_URL }}svgs/classic-solid/{{ icon }}.svg" class="card-img-top" alt="icon image">
+					<div class="card-body">
+						<p class="card-text">fa-{{ icon }}</p>
 					</div>
-					{% endfor %}
+				</div>
+				{% endfor %}
+				{% for icon in brand_icons %}
+				<div class="card" style="width: 100px;">
+					<img src="{{ MEDIA_URL }}svgs/brands-classic/{{ icon }}.svg" class="card-img-top" alt="icon image">
+					<div class="card-body">
+						<p class="card-text">fa-{{ icon }}</p>
+					</div>
+				</div>
+				{% endfor %}
 				{% endblock %}
 			</main>
 		</div>
