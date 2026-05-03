@@ -22,8 +22,8 @@ def home(request, pack=None, style=None):
     return render(request, 'icons/all-icons.html', context)
 
 def show_pack(request, pack, style):
-    svg_dirname = svg_path_finder(request.path)
+    svg_dirname, i_tag = svg_path_finder(request.path)
     svg_dirname_path = Path('media/svgs') / svg_dirname
     if svg_dirname_path.exists():
-        pass
+        print(i_tag)
     return render(request, 'icons/show-pack.html')
