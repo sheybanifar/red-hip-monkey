@@ -19,9 +19,9 @@ def svg_path_finder(urlpath: str):
 
     return (svg_dirname, css)
 
-def i_tag_genenrator(path, css_class_packstyle):
+def add_css_class(path, css_class_packstyle):
     iter_path = path.iterdir()
     for p in iter_path:
         css_class = f'fa {css_class_packstyle} fa-{p.stem}'
-        i_tag = f'<i class="{css_class}"></i>'
-        yield i_tag
+        # i_tag = f'<i class="{css_class}"></i>'
+        yield css_class
