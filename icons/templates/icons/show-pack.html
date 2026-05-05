@@ -2,6 +2,11 @@
 
 {% block main %}
 {% for i in css_class %}
-<i class="{{ i }}"></i>
+<div class="card" style="width: 100px;">
+    <i class="{{ i }} card-img-top fa-3x mx-auto mt-3"></i>
+    <div class="card-body">
+        <p class="card-text">{{ i }}</p>
+    </div>
+</div>
 {% endfor %}
 {% endblock %}
