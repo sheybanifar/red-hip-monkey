@@ -100,32 +100,33 @@
 						</div>
 						<div class="modal-body container-fluid">
 						<section class="row">
-							<div class="col-3 border border-info">col1
-							<div class="preview-wrapper">
-								<!-- injected i tag -->
-							</div>
+							<div class="col-3 position-relative border border-info">
+								<div id="preview-wrapper" class="position-absolute top-50 start-50 translate-middle">
+									<!-- injected i tag -->
+								</div>
 							</div>
 							<div class="col-9 border border-info">
 							<div class="row border border-success m-1">
 								<p class="h6 fw-semibold">Animations</p>
 								<div class="animation-items">
 								<div class="row justify-content-start">
-									<button class="col m-1 btn btn-outline-success">Beat</button>
-									<button class="col m-1 btn btn-outline-success">Beat fade</button>
-									<button class="col m-1 btn btn-outline-success">Fade</button>
-									<button class="col m-1 btn btn-outline-success">Pulse</button>
+									<button class="col m-1 btn btn-outline-success" data-anime-css="fa-beat">Beat</button>
+									<button class="col m-1 btn btn-outline-success" data-anime-css="fa-beat-fade">Beat fade</button>
+									<button class="col m-1 btn btn-outline-success" data-anime-css="fa-fade">Fade</button>
+									<button class="col m-1 btn btn-outline-success" data-anime-css="fa-pulse">Pulse</button>
+									<button class="col m-1 btn btn-outline-success" data-anime-css="fa-shake">Shake</button>
 								</div>
 								<div class="row justify-content-start">
-									<button class="col m-1 btn btn-outline-success">Flip</button>
-									<button class="col m-1 btn btn-outline-success">Flip horizontal</button>
-									<button class="col m-1 btn btn-outline-success">Flip vertical</button>
-									<button class="col m-1 btn btn-outline-success">Shake</button>
+									<button class="col m-1 btn btn-outline-success" data-anime-css="fa-flip">Flip</button>
+									<button class="col m-1 btn btn-outline-success" data-anime-css="fa-flip fa-flip-horizontal">Flip horizontal</button>
+									<button class="col m-1 btn btn-outline-success" data-anime-css="fa-flip fa-flip-vertical">Flip vertical</button>
+									<button class="col m-1 btn btn-outline-success" data-anime-css="fa-flip fa-flip-both">Flip both</button>
 								</div>
 								<div class="row justify-content-start">
-									<button class="col m-1 btn btn-outline-success">Spin</button>
-									<button class="col m-1 btn btn-outline-success">Spin reverse</button>
-									<button class="col m-1 btn btn-outline-success">Spin pulse</button>
-									<button class="col m-1 btn btn-outline-success">Bounce</button>
+									<button class="col m-1 btn btn-outline-success" data-anime-css="fa-spin">Spin</button>
+									<button class="col m-1 btn btn-outline-success" data-anime-css="fa-spin fa-spin-reverse">Spin reverse</button>
+									<button class="col m-1 btn btn-outline-success" data-anime-css="fa-spin fa-spin-pulse">Spin pulse</button>
+									<button class="col m-1 btn btn-outline-success" data-anime-css="fa-bounce">Bounce</button>
 								</div>
 								</div>
 							</div>
