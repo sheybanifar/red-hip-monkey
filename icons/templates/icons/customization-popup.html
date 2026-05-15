@@ -8,10 +8,10 @@
 </head>
 <body>
   <!-- Trigger --> 
-  <button type="button" data-bs-toggle="modal" data-bs-target="#staticBackdrop">Launch modal</button>
-  <!-- Modal -->
-  <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
+  <button type="button" data-bs-toggle="modal" data-bs-target="#staticBackdropModal">Launch modal</button>
+  <!-- Modal - Customization panel -->
+  <div class="modal fade" id="staticBackdropModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" id="icon-panel">
       <div class="modal-content">
         <div class="modal-header">
           <h1 class="modal-title fs-5" id="staticBackdropLabel">Icon customization</h1>
@@ -29,32 +29,32 @@
                 <p class="h6 fw-semibold">Animations</p>
                 <div class="animation-items">
                   <div class="row justify-content-start">
-                    <button class="col-auto m-1 btn btn-outline-success">Beat</button>
-                    <button class="col-auto m-1 btn btn-outline-success">Beat fade</button>
-                    <button class="col-auto m-1 btn btn-outline-success">Fade</button>
-                    <button class="col-auto m-1 btn btn-outline-success">Pulse</button>
+                    <button class="col m-1 btn btn-outline-success">Beat</button>
+                    <button class="col m-1 btn btn-outline-success">Beat fade</button>
+                    <button class="col m-1 btn btn-outline-success">Fade</button>
+                    <button class="col m-1 btn btn-outline-success">Pulse</button>
                   </div>
                   <div class="row justify-content-start">
-                    <button class="col-auto m-1 btn btn-outline-success">Flip</button>
-                    <button class="col-auto m-1 btn btn-outline-success">Flip horizontal</button>
-                    <button class="col-auto m-1 btn btn-outline-success">Flip vertical</button>
-                    <button class="col-auto m-1 btn btn-outline-success">Shake</button>
+                    <button class="col m-1 btn btn-outline-success">Flip</button>
+                    <button class="col m-1 btn btn-outline-success">Flip horizontal</button>
+                    <button class="col m-1 btn btn-outline-success">Flip vertical</button>
+                    <button class="col m-1 btn btn-outline-success">Shake</button>
                   </div>
                   <div class="row justify-content-start">
-                    <button class="col-auto m-1 btn btn-outline-success">Spin</button>
-                    <button class="col-auto m-1 btn btn-outline-success">Spin reverse</button>
-                    <button class="col-auto m-1 btn btn-outline-success">Spin pulse</button>
-                    <button class="col-auto m-1 btn btn-outline-success">Bounce</button>
+                    <button class="col m-1 btn btn-outline-success">Spin</button>
+                    <button class="col m-1 btn btn-outline-success">Spin reverse</button>
+                    <button class="col m-1 btn btn-outline-success">Spin pulse</button>
+                    <button class="col m-1 btn btn-outline-success">Bounce</button>
                   </div>
                 </div>
               </div>
-              <div class="row border border-success m-1">
+              <div class="row border border-success mt-2 m-1">
                 <p class="h6 fw-semibold">Rotation</p>
                 <div class="rotation-items">
-                  <div class="row">
-                    <button class="col-auto btn btn-secondary m-1">90 degree</button>
-                    <button class="col-auto btn btn-secondary m-1">180 degree</button>
-                    <button class="col-auto btn btn-secondary m-1">270 degree</button>
+                  <div class="row justify-content-around my-2">
+                    <button class="col btn btn-secondary mx-3">90 degree</button>
+                    <button class="col btn btn-secondary mx-3">180 degree</button>
+                    <button class="col btn btn-secondary mx-3">270 degree</button>
                   </div>
                 </div>
               </div>

@@ -2,7 +2,7 @@
 
 {% block main %}
 {% for icon in all_icon %}
-<div class="card pointer" style="width: 100px;">
+<div class="card pointer" style="width: 100px;" data-bs-toggle="modal" data-bs-target="#staticBackdropModal">
     <img src="{{ MEDIA_URL }}svgs/classic-solid/{{ icon }}.svg" class="card-img-top mx-auto mt-3" style="width: 60px;" alt="icon image">
     <div class="card-body">
         <p class="card-text">fa-{{ icon }}</p>
@@ -10,7 +10,7 @@
 </div>
 {% endfor %}
 {% for icon in brand_icons %}
-<div class="card pointer" style="width: 100px;">
+<div class="card pointer" style="width: 100px;" data-bs-toggle="modal" data-bs-target="#staticBackdropModal">
     <img src="{{ MEDIA_URL }}svgs/brands-classic/{{ icon }}.svg" class="card-img-top mx-auto mt-3" style="width: 60px;" alt="icon image">
     <div class="card-body">
         <p class="card-text">fa-{{ icon }}</p>

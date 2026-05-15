@@ -2,7 +2,7 @@
 
 {% block main %}
 {% for i in css_class %}
-<div class="card pointer" style="width: 100px;">
+<div class="card pointer" style="width: 100px;" data-bs-toggle="modal" data-bs-target="#staticBackdropModal">
     <i class="{{ i }} card-img-top fa-3x mx-auto mt-3"></i>
     <div class="card-body">
         <p class="card-text">{{ i }}</p>
