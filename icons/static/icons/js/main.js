@@ -55,11 +55,21 @@ animationsBtn.forEach((btn) => {
 
         if (faCssClassName.split(' ').length == 1) {
             iTagPreview.classList.toggle(faCssClassName);
-            // console.log(e.currentTarget);
         } else {
             faCssClassName = faCssClassName.split(' ');
             for (className_ of faCssClassName) {
                 iTagPreview.classList.toggle(className_);
+            }
+        }
+
+        for (let btn3 of rotationButtons) {
+            if (btn3.classList.contains('active')) {
+                let rotation = btn3.dataset.rotation;
+                if (iTagPreview.className.includes(rotation)) {
+                    iTagPreview.className = iTagPreview.className.replace(rotation, '');
+                    btn3.classList.remove('active');
+                    btn3.setAttribute('aria-pressed', 'false');
+                }
             }
         }
     });
@@ -70,12 +80,14 @@ for (let btn of rotationButtons) {
         let faCssClassName = btn.dataset.rotation;
         let iTagPreview = document.querySelector('#preview');
         
-        for (let btn of animationsBtn) {
-            let animation = btn.dataset.animeCss;
-            if (iTagPreview.className.includes(animation)) {
-                iTagPreview.className.replace(animation, '');
-                btn.classList.remove('active');
-                btn.setAttribute('aria-pressed', 'false');
+        for (let btn2 of animationsBtn) {
+            if (btn2.classList.contains('active')) {
+                let animation = btn2.dataset.animeCss;
+                if (iTagPreview.className.includes(animation)) {
+                    iTagPreview.className = iTagPreview.className.replace(animation, '');
+                    btn2.classList.remove('active');
+                    btn2.setAttribute('aria-pressed', 'false');
+                }
             }
         }
 
