@@ -2,6 +2,7 @@ let cards = document.querySelectorAll('.card.pointer');
 let faPreviewWrapper = document.querySelector('#preview-wrapper');
 const animationsBtn = document.querySelectorAll('.animation-items .btn');
 const rotationButtons = document.querySelectorAll('.rotation-items button');
+let modalTabs = document.querySelectorAll('.modal .nav-tabs .nav-link');
 
 cards.forEach(item => {
     item.addEventListener('click', (e) => {
@@ -100,6 +101,23 @@ for (let btn of rotationButtons) {
                 if (iTagPreview.classList.contains(btn2.dataset.rotation)) {
                     iTagPreview.classList.remove(btn2.dataset.rotation);
                 }
+            }
+        }
+    });
+}
+
+// Click functionality of tabs placed inside the modal
+for (tab of modalTabs) {
+    tab.addEventListener('click', e => {
+        if (!tab.classList.contains('active')) {
+            tab.classList.add('active');
+            tab.setAttribute('aria-current', 'true');
+        }
+
+        for (tab2 of modalTabs) {
+            if (tab2.classList.contains('active')) {
+                tab2.classList.remove('active');
+                tab2.setAttribute('aria-current', 'false');
             }
         }
     });
