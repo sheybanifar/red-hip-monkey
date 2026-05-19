@@ -110,15 +110,24 @@ for (let btn of rotationButtons) {
 for (tab of modalTabs) {
     tab.addEventListener('click', e => {
         if (!tab.classList.contains('active')) {
+            console.log(true)
+            for (tab2 of modalTabs) {
+                if (tab2 != tab) {
+                    if (tab2.classList.contains('active')) {
+                        tab2.classList.remove('active');
+                        tab2.setAttribute('aria-current', 'false');
+                    }
+                }
+            }
             tab.classList.add('active');
             tab.setAttribute('aria-current', 'true');
+            
+            let displayCode = document.querySelector('#display-code');
+            let iTagPreview = document.querySelector('#preview');
+
+            displayCode.innerHTML = '';
+            displayCode.innertext = iTagPreview.className;
         }
 
-        for (tab2 of modalTabs) {
-            if (tab2.classList.contains('active')) {
-                tab2.classList.remove('active');
-                tab2.setAttribute('aria-current', 'false');
-            }
-        }
     });
 }
