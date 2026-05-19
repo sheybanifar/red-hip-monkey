@@ -8,20 +8,19 @@ let displayCode = document.querySelector('#display-code');
 cards.forEach(item => {
     item.addEventListener('click', (e) => {
         let faClassName = e.currentTarget.querySelector('.card-text').innerText;
-        // let iTagPreview = document.querySelector('#preview');
         
         let iTagText = `<i class="${faClassName} fa-6x" id="preview"></i>`;
         faPreviewWrapper.insertAdjacentHTML("afterbegin", iTagText);
+        
+        let iTagPreviewWrapper = document.querySelector('#preview-wrapper');
 
         // Click functionality of tabs placed inside the modal
-        
         for (let tab of modalTabs) {
-            let iTagPreviewWrapper = document.querySelector('#preview-wrapper');
             if (tab.classList.contains('active')) {
-                console.log(tab.innerText);
                 displayCode.innerText = iTagPreviewWrapper.innerHTML;
             }
             tab.addEventListener('click', e => {
+                e.preventDefault();
                 if (!tab.classList.contains('active')) {
                     for (let tab2 of modalTabs) {
                         if (tab2 != tab) {
@@ -42,6 +41,27 @@ cards.forEach(item => {
                 }
             });
         }
+
+        // Update #display-code dialog when clicking fa-style buttons
+        for (let btn of [...animationsBtn, ...rotationButtons]) {
+            btn.addEventListener('click', e => {
+                for (let tab2 of modalTabs) {
+                    if (tab2.classList.contains('active')) {
+                        if (tab2.innerText == 'HTML') {
+                            console.log(tab2.innerText);
+                            displayCode.innerText = iTagPreviewWrapper.innerHTML;
+                        } else {
+                            displayCode.innerText = iTagPreviewWrapper.firstChild.className;
+                        }
+                    }
+                }
+            })
+        }
+
+        displayCode.addEventListener('click', e => {
+            e.preventDefault();
+            navigator.clipboard.writeText(displayCode.innerText);
+        })
     })
 });
 
