@@ -4,11 +4,13 @@ const animationsBtn = document.querySelectorAll('.animation-items .btn');
 const rotationButtons = document.querySelectorAll('.rotation-items button');
 let modalTabs = document.querySelectorAll('.modal .nav-tabs .nav-link');
 
+
 cards.forEach(item => {
     item.addEventListener('click', (e) => {
         let faClassName = e.currentTarget.querySelector('.card-text').innerText;
-
-        let iTagText = `<i class="fa ${faClassName} fa-6x" id="preview"></i>`;
+        // let iTagPreview = document.querySelector('#preview');
+        
+        let iTagText = `<i class="${faClassName} fa-6x" id="preview"></i>`;
         faPreviewWrapper.insertAdjacentHTML("afterbegin", iTagText);
     })
 });
@@ -22,6 +24,7 @@ modalBtnClose.addEventListener('click', (e) => {
             btn.setAttribute('aria-pressed', 'false');
         }
     }
+    displayCode.innerHTML = '';
 
     for (let btn of rotationButtons) {
         if (btn.classList.contains('active')) {
@@ -107,11 +110,16 @@ for (let btn of rotationButtons) {
 }
 
 // Click functionality of tabs placed inside the modal
-for (tab of modalTabs) {
+let displayCode = document.querySelector('#display-code');
+for (let tab of modalTabs) {
+    let iTagPreviewWrapper = document.querySelector('#preview-wrapper');
+    if (tab.classList.contains('active')) {
+        console.log(tab.innerText);
+        displayCode.innerText = iTagPreviewWrapper.innerHTML;
+    }
     tab.addEventListener('click', e => {
         if (!tab.classList.contains('active')) {
-            console.log(true)
-            for (tab2 of modalTabs) {
+            for (let tab2 of modalTabs) {
                 if (tab2 != tab) {
                     if (tab2.classList.contains('active')) {
                         tab2.classList.remove('active');
@@ -122,12 +130,14 @@ for (tab of modalTabs) {
             tab.classList.add('active');
             tab.setAttribute('aria-current', 'true');
             
-            let displayCode = document.querySelector('#display-code');
-            let iTagPreview = document.querySelector('#preview');
-
-            displayCode.innerHTML = '';
-            displayCode.innertext = iTagPreview.className;
+            if (tab.innerText == 'CSS class') {
+                displayCode.innerText = iTagPreviewWrapper.firstChild.className;
+            } else {
+                displayCode.innerText = iTagPreviewWrapper.innerHTML;
+            }
         }
-
     });
+    
+    
+    
 }
