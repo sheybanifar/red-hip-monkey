@@ -3,7 +3,7 @@ let faPreviewWrapper = document.querySelector('#preview-wrapper');
 const animationsBtn = document.querySelectorAll('.animation-items .btn');
 const rotationButtons = document.querySelectorAll('.rotation-items button');
 let modalTabs = document.querySelectorAll('.modal .nav-tabs .nav-link');
-
+let displayCode = document.querySelector('#display-code');
 
 cards.forEach(item => {
     item.addEventListener('click', (e) => {
@@ -12,6 +12,36 @@ cards.forEach(item => {
         
         let iTagText = `<i class="${faClassName} fa-6x" id="preview"></i>`;
         faPreviewWrapper.insertAdjacentHTML("afterbegin", iTagText);
+
+        // Click functionality of tabs placed inside the modal
+        
+        for (let tab of modalTabs) {
+            let iTagPreviewWrapper = document.querySelector('#preview-wrapper');
+            if (tab.classList.contains('active')) {
+                console.log(tab.innerText);
+                displayCode.innerText = iTagPreviewWrapper.innerHTML;
+            }
+            tab.addEventListener('click', e => {
+                if (!tab.classList.contains('active')) {
+                    for (let tab2 of modalTabs) {
+                        if (tab2 != tab) {
+                            if (tab2.classList.contains('active')) {
+                                tab2.classList.remove('active');
+                                tab2.setAttribute('aria-current', 'false');
+                            }
+                        }
+                    }
+                    tab.classList.add('active');
+                    tab.setAttribute('aria-current', 'true');
+                    
+                    if (tab.innerText == 'CSS class') {
+                        displayCode.innerText = iTagPreviewWrapper.firstChild.className;
+                    } else {
+                        displayCode.innerText = iTagPreviewWrapper.innerHTML;
+                    }
+                }
+            });
+        }
     })
 });
 
@@ -107,37 +137,4 @@ for (let btn of rotationButtons) {
             }
         }
     });
-}
-
-// Click functionality of tabs placed inside the modal
-let displayCode = document.querySelector('#display-code');
-for (let tab of modalTabs) {
-    let iTagPreviewWrapper = document.querySelector('#preview-wrapper');
-    if (tab.classList.contains('active')) {
-        console.log(tab.innerText);
-        displayCode.innerText = iTagPreviewWrapper.innerHTML;
-    }
-    tab.addEventListener('click', e => {
-        if (!tab.classList.contains('active')) {
-            for (let tab2 of modalTabs) {
-                if (tab2 != tab) {
-                    if (tab2.classList.contains('active')) {
-                        tab2.classList.remove('active');
-                        tab2.setAttribute('aria-current', 'false');
-                    }
-                }
-            }
-            tab.classList.add('active');
-            tab.setAttribute('aria-current', 'true');
-            
-            if (tab.innerText == 'CSS class') {
-                displayCode.innerText = iTagPreviewWrapper.firstChild.className;
-            } else {
-                displayCode.innerText = iTagPreviewWrapper.innerHTML;
-            }
-        }
-    });
-    
-    
-    
 }
