@@ -1,4 +1,5 @@
 let cards = document.querySelectorAll('.card.pointer');
+let cardTextBtns = document.querySelectorAll('.card .card-text');
 let faPreviewWrapper = document.querySelector('#preview-wrapper');
 const animationsBtn = document.querySelectorAll('.animation-items .btn');
 const rotationButtons = document.querySelectorAll('.rotation-items button');
@@ -7,7 +8,7 @@ let displayCode = document.querySelector('#display-code');
 
 cards.forEach(item => {
     item.addEventListener('click', (e) => {
-        let faClassName = e.currentTarget.querySelector('.card-text').innerText;
+        let faClassName = e.currentTarget.querySelector('.card-text').dataset.facssclass;
         
         let iTagText = `<i class="${faClassName} fa-6x" id="preview"></i>`;
         faPreviewWrapper.insertAdjacentHTML("afterbegin", iTagText);
@@ -174,4 +175,17 @@ for (let btn of rotationButtons) {
             }
         }
     });
+}
+
+
+for (let cardBtn of cardTextBtns) {
+    cardBtn.addEventListener('click', e => {
+        navigator.clipboard.writeText(cardBtn.dataset.facssclass);
+        cardBtn.innerText = 'Copied!';
+        cardBtn.classList.add('selected-card-text');
+        setTimeout(() => {
+            cardBtn.innerText = 'Copy CSS';
+            cardBtn.classList.remove('selected-card-text');
+        }, 3000)
+    })
 }
