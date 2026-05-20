@@ -61,6 +61,11 @@ cards.forEach(item => {
         displayCode.addEventListener('click', e => {
             e.preventDefault();
             navigator.clipboard.writeText(displayCode.innerText);
+            let copiedMessage = document.querySelector('span.d-none');
+            copiedMessage.classList.replace('d-none', 'd-block');
+            let msgTimeout = setTimeout(() => {
+                copiedMessage.classList.replace('d-block', 'd-none');
+            }, 3000);
         })
     })
 });
