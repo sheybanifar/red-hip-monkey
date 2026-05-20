@@ -70,6 +70,7 @@ cards.forEach(item => {
     })
 });
 
+// Behaviors requested while closing modal
 const modalBtnClose =  document.querySelector('.btn-close');
 modalBtnClose.addEventListener('click', (e) => {
     faPreviewWrapper.innerHTML = '';
@@ -79,12 +80,23 @@ modalBtnClose.addEventListener('click', (e) => {
             btn.setAttribute('aria-pressed', 'false');
         }
     }
-    displayCode.innerHTML = '';
-
+    
     for (let btn of rotationButtons) {
         if (btn.classList.contains('active')) {
             btn.classList.remove('active');
             btn.setAttribute('aria-pressed', 'false');
+        }
+    }
+    
+    displayCode.innerHTML = '';
+
+    for (let tab of modalTabs) {
+        if (tab.innerText != 'HTML') {
+            tab.classList.remove('active');
+            tab.setAttribute('aria-current', 'false');
+        } else {
+            tab.classList.add('active');
+            tab.setAttribute('aria-current', 'true');
         }
     }
 })
