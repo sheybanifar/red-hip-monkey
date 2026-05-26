@@ -10,10 +10,10 @@ def home(request, pack=None, style=None):
     classic = set()
     with open('brands.txt') as brand_file:
         for brand in brand_file:
-            brands.add(brand)
+            brands.add(brand.strip("\n"))
     with open('classic.txt') as classic_file:
         for line in classic_file:
-            classic.add(line)
+            classic.add(line.strip("\n"))
 
     context = {
         'brand_icons': brands,

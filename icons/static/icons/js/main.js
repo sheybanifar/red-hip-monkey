@@ -13,12 +13,13 @@ cards.forEach(item => {
         let iTagText = `<i class="${faClassName} fa-6x" id="preview"></i>`;
         faPreviewWrapper.insertAdjacentHTML("afterbegin", iTagText);
         
-        let iTagPreviewWrapper = document.querySelector('#preview-wrapper');
+        // let iTagPreviewWrapper = document.querySelector('#preview-wrapper');
 
         // Click functionality of tabs placed inside the modal
         for (let tab of modalTabs) {
             if (tab.classList.contains('active')) {
-                displayCode.innerText = iTagPreviewWrapper.innerHTML;
+                displayCode.innerText = faPreviewWrapper.innerHTML;
+                console.log(faPreviewWrapper.innerHTML);
             }
             tab.addEventListener('click', e => {
                 e.preventDefault();
@@ -35,9 +36,9 @@ cards.forEach(item => {
                     tab.setAttribute('aria-current', 'true');
                     
                     if (tab.innerText == 'CSS class') {
-                        displayCode.innerText = iTagPreviewWrapper.firstChild.className;
+                        displayCode.innerText = faPreviewWrapper.firstChild.className;
                     } else {
-                        displayCode.innerText = iTagPreviewWrapper.innerHTML;
+                        displayCode.innerText = faPreviewWrapper.innerHTML;
                     }
                 }
             });
@@ -50,9 +51,9 @@ cards.forEach(item => {
                     if (tab2.classList.contains('active')) {
                         if (tab2.innerText == 'HTML') {
                             console.log(tab2.innerText);
-                            displayCode.innerText = iTagPreviewWrapper.innerHTML;
+                            displayCode.innerText = faPreviewWrapper.innerHTML;
                         } else {
-                            displayCode.innerText = iTagPreviewWrapper.firstChild.className;
+                            displayCode.innerText = faPreviewWrapper.firstChild.className;
                         }
                     }
                 }
@@ -176,7 +177,6 @@ for (let btn of rotationButtons) {
         }
     });
 }
-
 
 for (let cardBtn of cardTextBtns) {
     cardBtn.addEventListener('click', e => {
