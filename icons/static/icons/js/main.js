@@ -10,16 +10,13 @@ cards.forEach(item => {
     item.addEventListener('click', (e) => {
         let faClassName = e.currentTarget.querySelector('.card-text').dataset.facssclass;
         
-        let iTagText = `<i class="${faClassName} fa-6x" id="preview"></i>`;
+        let iTagText = `<i class="${faClassName} fa-6x"></i>`;
         faPreviewWrapper.insertAdjacentHTML("afterbegin", iTagText);
-        
-        // let iTagPreviewWrapper = document.querySelector('#preview-wrapper');
 
         // Click functionality of tabs placed inside the modal
         for (let tab of modalTabs) {
             if (tab.classList.contains('active')) {
                 displayCode.innerText = faPreviewWrapper.innerHTML;
-                console.log(faPreviewWrapper.innerHTML);
             }
             tab.addEventListener('click', e => {
                 e.preventDefault();
@@ -106,7 +103,6 @@ modalBtnClose.addEventListener('click', (e) => {
 animationsBtn.forEach((btn) => {
     btn.addEventListener('click', (e) => {
         let faCssClassName = e.currentTarget.dataset.animeCss;
-        let iTagPreview = document.querySelector('#preview');
 
         for (let btn2 of animationsBtn) {
             if (btn != btn2) {
@@ -115,10 +111,10 @@ animationsBtn.forEach((btn) => {
                     if (faCssClassName2.split(' ').length > 1) {
                         faCssClassName2 = faCssClassName2.split(' ');
                         for (className_ of faCssClassName2) {
-                            iTagPreview.classList.remove(className_);
+                            faPreviewWrapper.firstChild.classList.remove(className_);
                         }
                     } else {
-                        iTagPreview.classList.remove(faCssClassName2);
+                        faPreviewWrapper.firstChild.classList.remove(faCssClassName2);
                     }
                     btn2.classList.remove('active');
                     btn2.setAttribute('aria-pressed', 'false');
@@ -127,19 +123,19 @@ animationsBtn.forEach((btn) => {
         }
 
         if (faCssClassName.split(' ').length == 1) {
-            iTagPreview.classList.toggle(faCssClassName);
+            faPreviewWrapper.firstChild.classList.toggle(faCssClassName);
         } else {
             faCssClassName = faCssClassName.split(' ');
             for (className_ of faCssClassName) {
-                iTagPreview.classList.toggle(className_);
+                faPreviewWrapper.firstChild.classList.toggle(className_);
             }
         }
 
         for (let btn3 of rotationButtons) {
             if (btn3.classList.contains('active')) {
                 let rotation = btn3.dataset.rotation;
-                if (iTagPreview.className.includes(rotation)) {
-                    iTagPreview.className = iTagPreview.className.replace(rotation, '');
+                if (faPreviewWrapper.firstChild.className.includes(rotation)) {
+                    faPreviewWrapper.firstChild.className = faPreviewWrapper.firstChild.className.replace(rotation, '');
                     btn3.classList.remove('active');
                     btn3.setAttribute('aria-pressed', 'false');
                 }
@@ -151,27 +147,26 @@ animationsBtn.forEach((btn) => {
 for (let btn of rotationButtons) {
     btn.addEventListener('click', e => {
         let faCssClassName = btn.dataset.rotation;
-        let iTagPreview = document.querySelector('#preview');
         
         for (let btn2 of animationsBtn) {
             if (btn2.classList.contains('active')) {
                 let animation = btn2.dataset.animeCss;
-                if (iTagPreview.className.includes(animation)) {
-                    iTagPreview.className = iTagPreview.className.replace(animation, '');
+                if (faPreviewWrapper.firstChild.className.includes(animation)) {
+                    faPreviewWrapper.firstChild.className = faPreviewWrapper.firstChild.className.replace(animation, '');
                     btn2.classList.remove('active');
                     btn2.setAttribute('aria-pressed', 'false');
                 }
             }
         }
 
-        iTagPreview.classList.toggle(faCssClassName);
+        faPreviewWrapper.firstChild.classList.toggle(faCssClassName);
 
         for (let btn2 of rotationButtons) {
             if (btn != btn2 && btn2.classList.contains('active')) {
                 btn2.classList.remove('active');
                 btn2.setAttribute('aria-pressed', 'false');
-                if (iTagPreview.classList.contains(btn2.dataset.rotation)) {
-                    iTagPreview.classList.remove(btn2.dataset.rotation);
+                if (faPreviewWrapper.firstChild.classList.contains(btn2.dataset.rotation)) {
+                    faPreviewWrapper.firstChild.classList.remove(btn2.dataset.rotation);
                 }
             }
         }
@@ -180,6 +175,7 @@ for (let btn of rotationButtons) {
 
 for (let cardBtn of cardTextBtns) {
     cardBtn.addEventListener('click', e => {
+        e.stopImmediatePropagation();
         navigator.clipboard.writeText(cardBtn.dataset.facssclass);
         cardBtn.innerText = 'Copied!';
         cardBtn.classList.add('selected-card-text');
