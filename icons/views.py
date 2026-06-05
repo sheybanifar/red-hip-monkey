@@ -1,8 +1,8 @@
 from django.shortcuts import render
+from django.http import Http404
 
 from pathlib import Path
 
-from .models import IconPack, Style
 from .utils import svg_path_finder, add_css_class
 
 def home(request, pack=None, style=None):
@@ -25,12 +25,9 @@ def show_pack(request, pack, style):
     svg_dirname, css_packstyle = svg_path_finder(request.path)
     svg_dirname_path = Path('media/svgs') / svg_dirname
     if svg_dirname_path.exists():
-        # svgs_iter_path = svg_dirname_path.iterdir()
-        # for p in svgs_iter_path:
-        #     css = f'fa {css_packstyle} fa-{p.stem}'
         css = add_css_class(svg_dirname_path, css_packstyle)
         context = {'css_class': css}
     else:
         # Raise an HTTP Error
-        pass
+        raise Http404('<h2 class="d-block position-absolute top-50 start-50 translate-middle titan-one-font">Page does not exist!</h2>')
     return render(request, 'icons/show-pack.html', context=context)

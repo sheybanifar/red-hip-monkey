@@ -1,6 +1,5 @@
 def svg_path_finder(urlpath: str):
     svg_dirname = urlpath.strip('/').replace('/', '-')
-    # print(svg_dirname)
     if 'brand' in svg_dirname:
         css = 'fa-' + 'brands'
     elif svg_dirname.split('-')[0] == 'classic':
@@ -23,5 +22,4 @@ def add_css_class(path, css_class_packstyle):
     iter_path = path.iterdir()
     for p in iter_path:
         css_class = f'fa {css_class_packstyle} fa-{p.stem}'
-        # i_tag = f'<i class="{css_class}"></i>'
         yield css_class

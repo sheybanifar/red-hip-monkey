@@ -47,7 +47,6 @@ cards.forEach(item => {
                 for (let tab2 of modalTabs) {
                     if (tab2.classList.contains('active')) {
                         if (tab2.innerText == 'HTML') {
-                            console.log(tab2.innerText);
                             displayCode.innerText = faPreviewWrapper.innerHTML;
                         } else {
                             displayCode.innerText = faPreviewWrapper.firstChild.className;
@@ -172,16 +171,3 @@ for (let btn of rotationButtons) {
         }
     });
 }
-
-// for (let cardBtn of cardTextBtns) {
-//     cardBtn.addEventListener('click', e => {
-//         e.stopImmediatePropagation();
-//         navigator.clipboard.writeText(cardBtn.dataset.facssclass);
-//         cardBtn.innerText = 'Copied!';
-//         cardBtn.classList.add('selected-card-text');
-//         setTimeout(() => {
-//             cardBtn.innerText = 'Copy CSS';
-//             cardBtn.classList.remove('selected-card-text');
-//         }, 3000)
-//     })
-// }
