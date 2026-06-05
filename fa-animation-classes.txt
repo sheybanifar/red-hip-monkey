@@ -1,9 +1,0 @@
-fa-beat fa-beat-fade
-fa-bounce
-fa-fade
-fa-flip fa-flip-horizontal fa-flip-vertical fa-flip-both
-fa-pulse
-fa-shake
-fa-spin fa-spin-reverse fa-spin-pulse
-==========
-fa-rotate-90 fa-rotate-180 fa-rotate-270

@@ -1,0 +1,34 @@
+@font-face {
+    font-family: 'titan';
+    src: url('../fonts/TitanOne-Regular.ttf');
+}
+
+@font-face {
+    font-family: 'quicksand';
+    src: url('../fonts/Quicksand-Medium.ttf');
+}
+
+.pointer {
+    cursor: pointer;
+}
+
+.pointer:hover {
+    color: indianred;
+    border-color: indianred;
+}
+
+.titan-one-font {
+    font-family: 'titan';
+}
+
+.quicksand-font {
+    font-family: 'quicksand';
+}
+
+.sticky-from-top {
+    top: 16px;
+}
+
+#display-code:hover {
+    text-shadow: 0 0 10px orangered;
+}
