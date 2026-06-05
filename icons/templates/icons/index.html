@@ -43,28 +43,17 @@
 	<title>Font Lab</title>
 </head>
 <body>
-	<nav class="navbar bg-body-secondary">
+	<nav class="navbar bg-body-secondary mb-3">
 	<div class="container-fluid">
-		<a class="navbar-brand" href="{% url 'homepage' %}">
+		<a class="navbar-brand titan-one-font fs-1" href="{% url 'homepage' %}">
 			<img src="{% static 'icons/image/logo-monkey.png' %}" alt="Logo" class="d-inline-block align-text-center">
-			Red Hip Monkey
+			<span style="color: red;">Red</span> Hip Monkey
 		</a>
-		<ul class="nav nav-underline">
-			<li class="nav-item">
-				<a class="nav-link active" aria-current="page" href="#">About me</a>
-			</li>
-			<li class="nav-item">
-				<a class="nav-link" href="#">Feedback</a>
-			</li>
-			<li class="nav-item">
-				<a class="nav-link" href="#">Link</a>
-			</li>
-		</ul>
 	</div>
 	</nav>
-	<div class="container-fluid border border-secondary">
+	<div class="container-fluid">
 		<div class="row column-gap-3">
-			<aside class="col-2 ms-4 border border-success">
+			<aside class="col-2 ms-4 p-0 overflow-y-scroll position-sticky sticky-from-top" style="height: 600px;">
 				{% for pack in iconpacks %}
 				<div class="accordion" id="accordionPanelsStayOpenExample{{ forloop.counter }}">
 					<div class="accordion-item">
@@ -89,7 +78,7 @@
 				</div>
 				{% endfor %}
 			</aside>
-			<main class="col d-flex justify-content-center flex-wrap gap-4 me-4 border border-success">
+			<main class="col d-flex justify-content-center flex-wrap gap-4 me-4 mb-4">
 				<!-- Modal - Customization panel -->
 				<div class="modal fade" id="staticBackdropModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
 					<div class="modal-dialog modal-lg" id="icon-panel">

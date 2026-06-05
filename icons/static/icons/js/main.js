@@ -173,15 +173,15 @@ for (let btn of rotationButtons) {
     });
 }
 
-for (let cardBtn of cardTextBtns) {
-    cardBtn.addEventListener('click', e => {
-        e.stopImmediatePropagation();
-        navigator.clipboard.writeText(cardBtn.dataset.facssclass);
-        cardBtn.innerText = 'Copied!';
-        cardBtn.classList.add('selected-card-text');
-        setTimeout(() => {
-            cardBtn.innerText = 'Copy CSS';
-            cardBtn.classList.remove('selected-card-text');
-        }, 3000)
-    })
-}
+// for (let cardBtn of cardTextBtns) {
+//     cardBtn.addEventListener('click', e => {
+//         e.stopImmediatePropagation();
+//         navigator.clipboard.writeText(cardBtn.dataset.facssclass);
+//         cardBtn.innerText = 'Copied!';
+//         cardBtn.classList.add('selected-card-text');
+//         setTimeout(() => {
+//             cardBtn.innerText = 'Copy CSS';
+//             cardBtn.classList.remove('selected-card-text');
+//         }, 3000)
+//     })
+// }
